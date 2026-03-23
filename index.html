@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PEA-LIKE — Giáo Dục Bình An</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────────── */
+:root {
+  --t950:#010f0e; --t900:#021a18; --t800:#042e2a;
+  --t700:#064038; --t600:#0a5c52; --t500:#0e7a6e;
+  --t400:#14a396; --t300:#2ecfc0; --t200:#6aeae0;
+  --t100:#b5f5f0; --t50:#e6fffe;
+  --cyan:#06d6d0; --red:#ef4444;
+  --tx1:#e6fffe; --tx2:#94d6d0; --tx3:#4a9990;
+  --gb:rgba(14,122,110,.08); --gbd:rgba(46,207,192,.18);
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --r12:12px; --r16:16px;
+}
+
+/* ─── RESET ──────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--fb);background:var(--t950);color:var(--tx1);
+  min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+}
+
+/* ─── BG CANVAS ──────────────────────────────────────────────── */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ─── LAYOUT ─────────────────────────────────────────────────── */
+.w{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:0 18px}
+
+/* ─── NAV ────────────────────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(1,15,14,.88);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--gbd);
+}
+.nav-in{
+  max-width:480px;margin:0 auto;padding:13px 18px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:9px}
+.lm{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--t400),var(--cyan));
+  display:grid;place-items:center;
+  font-family:var(--fd);font-weight:600;font-size:15px;color:var(--t950);
+  box-shadow:0 0 14px rgba(46,207,192,.35);flex-shrink:0;
+}
+.lt{font-size:13px;font-weight:500;color:var(--tx1)}
+.ls{font-size:9px;color:var(--tx3);letter-spacing:.08em;text-transform:uppercase;margin-top:1px}
+.nav-btn{
+  background:linear-gradient(135deg,var(--t400),var(--cyan));
+  color:var(--t950);font-family:var(--fb);font-size:11px;font-weight:500;
+  padding:7px 15px;border:none;border-radius:20px;cursor:pointer;
+  letter-spacing:.04em;box-shadow:0 0 16px rgba(46,207,192,.3);
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+.hero{padding:48px 0 36px;text-align:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--gb);border:1px solid var(--gbd);
+  border-radius:20px;padding:5px 13px;
+  font-size:10px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--t300);margin-bottom:22px;
+  opacity:0;animation:fu .6s .1s ease forwards;
+}
+.edot{
+  width:6px;height:6px;border-radius:50%;background:var(--t300);
+  animation:pulse 2.2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,207,192,.6)}60%{box-shadow:0 0 0 5px rgba(46,207,192,0)}}
+.h-title{
+  font-family:var(--fd);font-size:clamp(44px,12vw,60px);
+  font-weight:600;line-height:1.04;color:var(--tx1);margin-bottom:4px;
+  opacity:0;animation:fu .7s .25s ease forwards;
+}
+.gw{
+  background:linear-gradient(135deg,var(--t300) 0%,var(--cyan) 55%,var(--t200) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 18px rgba(46,207,192,.4));
+}
+.h-sub{
+  font-family:var(--fd);font-size:clamp(17px,5vw,21px);font-weight:400;
+  font-style:italic;color:var(--tx2);margin-bottom:18px;
+  opacity:0;animation:fu .7s .4s ease forwards;
+}
+.h-quote{
+  font-family:var(--fd);font-size:clamp(13.5px,4vw,16px);font-style:italic;
+  color:var(--t300);border-left:2px solid var(--t500);
+  padding-left:13px;text-align:left;
+  margin:0 auto 26px;max-width:310px;line-height:1.6;
+  opacity:0;animation:fu .7s .55s ease forwards;
+}
+.h-desc{
+  font-size:13.5px;line-height:1.72;color:var(--tx2);
+  max-width:330px;margin:0 auto 30px;font-weight:300;
+  opacity:0;animation:fu .7s .65s ease forwards;
+}
+.h-btns{
+  display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fu .7s .8s ease forwards;
+}
+.btn-p{
+  background:linear-gradient(135deg,var(--t400),var(--cyan));
+  color:var(--t950);font-family:var(--fb);font-size:13px;font-weight:500;
+  padding:12px 26px;border:none;border-radius:30px;cursor:pointer;
+  box-shadow:0 0 24px rgba(46,207,192,.35),0 4px 16px rgba(0,0,0,.3);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn-s{
+  background:transparent;color:var(--t300);font-family:var(--fb);
+  font-size:13px;font-weight:400;padding:11px 22px;
+  border:1px solid var(--gbd);border-radius:30px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ─── KPI BAR ────────────────────────────────────────────────── */
+.kpi{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--gbd);border:1px solid var(--gbd);
+  border-radius:var(--r16);overflow:hidden;margin-bottom:40px;
+  opacity:0;animation:fu .7s 1s ease forwards;
+}
+.kc{background:var(--gb);padding:15px 6px;text-align:center}
+.kv{
+  font-family:var(--fd);font-size:21px;font-weight:600;color:var(--t300);
+  line-height:1.1;filter:drop-shadow(0 0 7px rgba(46,207,192,.35));
+}
+.kl{font-size:9px;color:var(--tx3);letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
+
+/* ─── SECTIONS ───────────────────────────────────────────────── */
+.sec{margin-bottom:40px}
+.slabel{
+  display:flex;align-items:center;gap:8px;
+  font-size:9px;font-weight:500;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--t400);margin-bottom:9px;
+}
+.slabel::before{content:'';width:18px;height:1.5px;background:linear-gradient(90deg,var(--t400),transparent)}
+.stitle{
+  font-family:var(--fd);font-size:clamp(22px,7vw,28px);font-weight:600;
+  line-height:1.15;color:var(--tx1);margin-bottom:9px;
+}
+.stitle .a{color:var(--t300)}
+.sbody{font-size:13px;line-height:1.72;color:var(--tx2);font-weight:300;margin-bottom:18px}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--t800),transparent);margin:36px 0}
+
+/* ─── REVEAL ─────────────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ─── ROADMAP ────────────────────────────────────────────────── */
+.rm{display:flex;flex-direction:column;gap:9px}
+.rmp{border:1px solid var(--gbd);border-radius:var(--r12);overflow:hidden;transition:border-color .25s}
+.rmp.on{border-color:var(--t400);box-shadow:0 0 20px rgba(46,207,192,.1)}
+.rmh{
+  display:flex;align-items:center;gap:11px;padding:13px 15px;
+  background:var(--gb);cursor:pointer;user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.rmy{
+  width:42px;height:42px;border-radius:9px;flex-shrink:0;
+  display:grid;place-items:center;
+  font-family:var(--fd);font-size:13px;font-weight:600;
+}
+.rmp:not(.on) .rmy{background:var(--t800);color:var(--tx2)}
+.rmp.on .rmy{
+  background:linear-gradient(135deg,var(--t400),var(--cyan));
+  color:var(--t950);box-shadow:0 0 14px rgba(46,207,192,.35);
+}
+.rmi{flex:1;min-width:0}
+.rmn{font-size:13px;font-weight:500;color:var(--tx1);line-height:1.2}
+.rmp.on .rmn{color:var(--t300)}
+.rmt{
+  display:inline-block;font-size:9px;letter-spacing:.07em;text-transform:uppercase;
+  padding:2px 8px;border-radius:9px;margin-top:3px;
+}
+.rmp:not(.on) .rmt{background:var(--t800);color:var(--tx3)}
+.rmp.on .rmt{background:rgba(46,207,192,.14);color:var(--t300);border:1px solid rgba(46,207,192,.22)}
+.rma{font-size:11px;color:var(--tx3);transition:transform .25s;flex-shrink:0}
+.rmp.on .rma{transform:rotate(90deg);color:var(--t400)}
+.rmb{display:none;padding:0 15px 13px;background:rgba(4,46,42,.45)}
+.rmp.on .rmb{display:block}
+.rmul{list-style:none;display:flex;flex-direction:column;gap:7px;padding-top:6px}
+.rmul li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:12.5px;color:var(--tx2);font-weight:300;line-height:1.45;
+}
+.rmul li::before{
+  content:'';width:5px;height:5px;min-width:5px;border-radius:50%;
+  background:var(--t400);margin-top:5px;box-shadow:0 0 5px rgba(46,207,192,.45);
+}
+
+/* ─── CHARTS ─────────────────────────────────────────────────── */
+.charts{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+.cc{
+  background:rgba(4,46,42,.6);border:1px solid rgba(46,207,192,.14);
+  border-radius:var(--r16);padding:16px 15px 13px;position:relative;overflow:hidden;
+}
+.cc::before{
+  content:'';position:absolute;top:0;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(46,207,192,.35),transparent);
+}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2px}
+.ct{font-size:12px;font-weight:500;color:var(--tx1);line-height:1.3;flex:1}
+.cbg{
+  font-size:9px;font-weight:500;letter-spacing:.06em;padding:2px 8px;
+  border-radius:8px;background:rgba(46,207,192,.1);color:var(--t300);
+  border:1px solid rgba(46,207,192,.2);white-space:nowrap;margin-left:8px;flex-shrink:0;
+}
+.csub{font-size:10px;color:var(--tx3);margin-bottom:10px;font-style:italic}
+/* canvas sizing handled by JS — no CSS height override */
+canvas.chart{display:block;width:100% !important}
+.cleg{display:flex;flex-wrap:wrap;gap:9px;margin-top:9px}
+.cli{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--tx2)}
+.cld{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ci{
+  margin-top:9px;padding:8px 10px;
+  background:rgba(46,207,192,.05);border-left:2px solid var(--t500);
+  border-radius:0 6px 6px 0;
+  font-size:10.5px;color:var(--tx2);font-style:italic;line-height:1.5;
+}
+.ci b{color:var(--t300);font-style:normal}
+.bnr{display:flex;gap:7px;margin-bottom:12px}
+.bn{
+  flex:1;background:rgba(14,122,110,.12);
+  border:1px solid rgba(46,207,192,.12);border-radius:9px;padding:9px 6px;text-align:center;
+}
+.bnv{
+  font-family:var(--fd);font-size:20px;font-weight:600;
+  color:var(--t300);line-height:1;filter:drop-shadow(0 0 6px rgba(46,207,192,.3));
+}
+.bnl{font-size:9px;color:var(--tx3);margin-top:3px}
+
+/* ─── VALUES ─────────────────────────────────────────────────── */
+.vgrid{display:flex;flex-direction:column;gap:9px}
+.vc{
+  background:var(--gb);border:1px solid var(--gbd);border-radius:var(--r12);
+  padding:16px 15px;display:flex;gap:14px;align-items:flex-start;
+}
+.vl{
+  width:44px;height:44px;min-width:44px;border-radius:10px;
+  display:grid;place-items:center;
+  font-family:var(--fd);font-size:22px;font-weight:600;line-height:1;
+}
+.vL{background:linear-gradient(135deg,#0a5c52,#14a396);color:var(--t100);box-shadow:0 0 12px rgba(20,163,150,.3)}
+.vI{background:linear-gradient(135deg,#064038,#0e7a6e);color:var(--t200);box-shadow:0 0 12px rgba(14,122,110,.3)}
+.vK{background:linear-gradient(135deg,#042e2a,#0a5c52);color:var(--t300);box-shadow:0 0 12px rgba(10,92,82,.3)}
+.vE{background:linear-gradient(135deg,#021a18,#064038);color:var(--t200);box-shadow:0 0 12px rgba(6,64,56,.3)}
+.vcb{flex:1;min-width:0}
+.vt{font-size:13px;font-weight:500;color:var(--tx1);margin-bottom:2px}
+.ve{
+  font-family:var(--fd);font-size:11px;font-style:italic;
+  color:var(--t400);margin-bottom:5px;display:block;
+}
+.vd{font-size:12px;line-height:1.6;color:var(--tx2);font-weight:300}
+
+/* ─── PRODUCTS ───────────────────────────────────────────────── */
+.plist{display:flex;flex-direction:column;gap:8px}
+.pi{
+  background:var(--gb);border:1px solid var(--gbd);border-radius:var(--r12);
+  padding:13px 14px;display:flex;align-items:center;gap:12px;
+}
+.pio{
+  width:38px;height:38px;min-width:38px;border-radius:9px;
+  display:grid;place-items:center;font-size:17px;
+}
+.pi1{background:rgba(14,122,110,.25)} .pi2{background:rgba(10,92,82,.25)}
+.pi3{background:rgba(6,64,56,.25)}   .pi4{background:rgba(4,46,42,.35)}
+.pi5{background:rgba(2,30,24,.35)}   .pi6{background:rgba(1,15,14,.4)}
+.pin{flex:1;min-width:0}
+.pn{font-size:13px;font-weight:500;color:var(--tx1);margin-bottom:2px}
+.pd{font-size:11.5px;color:var(--tx2);font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb{
+  font-size:9px;font-weight:500;letter-spacing:.06em;padding:3px 9px;
+  border-radius:9px;white-space:nowrap;text-transform:uppercase;
+}
+.pc{background:rgba(46,207,192,.12);color:var(--t300);border:1px solid rgba(46,207,192,.2)}
+.ph{background:rgba(14,122,110,.15);color:var(--t400);border:1px solid rgba(14,122,110,.25)}
+.pe{background:rgba(6,64,56,.2);color:var(--tx2);border:1px solid rgba(6,64,56,.3)}
+.lh{
+  font-size:9px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--tx3);margin:12px 0 5px;padding-left:3px;
+  display:flex;align-items:center;gap:7px;
+}
+.lh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--t800),transparent)}
+
+/* ─── CEO ACTIONS ────────────────────────────────────────────── */
+.alist{display:flex;flex-direction:column;gap:8px}
+.ai{
+  border:1px solid var(--gbd);border-radius:var(--r12);
+  padding:13px 14px;display:flex;gap:11px;align-items:flex-start;background:var(--gb);
+}
+.ab{
+  min-width:36px;height:36px;border-radius:8px;display:grid;place-items:center;
+  font-size:9px;font-weight:500;letter-spacing:.04em;text-align:center;
+  line-height:1.3;color:#fff;text-transform:uppercase;flex-shrink:0;
+}
+.an{background:#7f1d1d} .aq{background:#78350f}
+.ah{background:var(--t700)} .a7{background:#1e1b4b}
+.ac{flex:1;min-width:0}
+.aen{font-size:12.5px;font-weight:500;color:var(--tx1);margin-bottom:1px}
+.avn{font-family:var(--fd);font-size:11px;font-style:italic;color:var(--t400);margin-bottom:4px}
+.ad{font-size:11.5px;line-height:1.6;color:var(--tx2);font-weight:300}
+
+/* ─── RISKS ──────────────────────────────────────────────────── */
+.rlist{display:flex;flex-direction:column;gap:8px}
+.ri{
+  border-radius:var(--r12);border:1px solid var(--gbd);
+  padding:13px 14px 13px 16px;background:var(--gb);position:relative;overflow:hidden;
+}
+.ri::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.rh::before{background:#ef4444} .rm2::before{background:var(--t400)}
+.rsev{
+  display:inline-block;font-size:9px;font-weight:500;letter-spacing:.08em;
+  padding:2px 8px;border-radius:9px;margin-bottom:6px;text-transform:uppercase;
+}
+.sh{background:rgba(239,68,68,.12);color:#fca5a5;border:1px solid rgba(239,68,68,.2)}
+.sm{background:rgba(46,207,192,.1);color:var(--t300);border:1px solid rgba(46,207,192,.2)}
+.ren{font-size:12.5px;font-weight:500;color:var(--tx1);margin-bottom:2px}
+.rvn{font-family:var(--fd);font-size:11px;font-style:italic;color:var(--t400);margin-bottom:5px}
+.rd{font-size:11.5px;line-height:1.6;color:var(--tx2);font-weight:300}
+
+/* ─── CALLOUT ────────────────────────────────────────────────── */
+.callout{
+  background:linear-gradient(135deg,var(--t800),var(--t700));
+  border:1px solid var(--t600);border-radius:var(--r16);
+  padding:22px 18px;text-align:center;position:relative;overflow:hidden;margin-bottom:40px;
+}
+.callout::before{
+  content:'';position:absolute;top:0;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--t300),transparent);
+}
+.cq{
+  font-family:var(--fd);font-size:clamp(16px,5vw,20px);font-style:italic;font-weight:600;
+  color:var(--t100);line-height:1.4;margin-bottom:9px;
+  filter:drop-shadow(0 0 10px rgba(46,207,192,.3));
+}
+.cs{font-size:12px;color:var(--t300);letter-spacing:.04em;margin-bottom:5px}
+.ctag{font-size:10px;color:var(--tx3);letter-spacing:.1em;text-transform:uppercase}
+
+/* ─── CONTACT ────────────────────────────────────────────────── */
+.ccard{
+  background:var(--gb);border:1px solid var(--gbd);
+  border-radius:var(--r16);padding:18px;margin-bottom:24px;
+}
+.cname{
+  font-size:11px;font-weight:500;color:var(--t300);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:11px;
+  line-height:1.4;
+}
+.crow{display:flex;align-items:flex-start;gap:9px;margin-bottom:8px}
+.cico{
+  width:27px;height:27px;min-width:27px;border-radius:7px;
+  background:var(--t800);display:grid;place-items:center;font-size:12px;
+}
+.cin{flex:1}
+.clbl{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.09em}
+.cval{font-size:12px;color:var(--tx2);font-weight:300;word-break:break-all}
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--gbd);padding:18px 0 28px;text-align:center}
+.flogo{
+  font-family:var(--fd);font-size:22px;font-weight:600;
+  background:linear-gradient(135deg,var(--t300),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:3px;
+}
+.fsub{font-size:10px;color:var(--tx3);letter-spacing:.08em;margin-bottom:12px}
+.fcopy{font-size:10px;color:var(--t700)}
+</style>
+</head>
+<body>
+<canvas id="bgc"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <div class="logo">
+      <div class="lm">P</div>
+      <div>
+        <div class="lt">PEA-LIKE</div>
+        <div class="ls">Giáo dục An Vui</div>
+      </div>
+    </div>
+    <button class="nav-btn" onclick="document.querySelector('.h-btns').scrollIntoView({behavior:'smooth'})">Liên hệ</button>
+  </div>
+</nav>
+
+<div class="w">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow"><span class="edot"></span>Viện Công Nghệ Giáo Dục · TP.HCM · 2026</div>
+    <h1 class="h-title"><span class="gw">PEA-LIKE</span></h1>
+    <p class="h-sub">Giáo dục Bình An</p>
+    <blockquote class="h-quote">"Mỗi đứa trẻ là một hạt mầm quý giá.<br>Chúng tôi ở đây để ươm mầm."</blockquote>
+    <p class="h-desc">Hệ sinh thái công nghệ giáo dục toàn diện — đồng hành cùng trẻ em, giáo viên, phụ huynh và nhà trường trong hành trình phát triển trọn vẹn.</p>
+    <div class="h-btns">
+      <button class="btn-p">Khám phá ngay</button>
+      <button class="btn-s">Tìm hiểu thêm</button>
+    </div>
+  </section>
+
+  <!-- KPI -->
+  <div class="kpi">
+    <div class="kc"><div class="kv">6</div><div class="kl">Sản phẩm</div></div>
+    <div class="kc"><div class="kv">35+</div><div class="kl">Năm KN</div></div>
+    <div class="kc"><div class="kv">B2B·B2C</div><div class="kl">Mô hình</div></div>
+    <div class="kc"><div class="kv">2027</div><div class="kl">Target</div></div>
+  </div>
+
+  <!-- ROADMAP + CHARTS -->
+  <section class="sec rv">
+    <div class="slabel">Strategic Roadmap</div>
+    <h2 class="stitle">Hành trình <span class="a">2025–2027</span></h2>
+    <p class="sbody">Ba giai đoạn tăng trưởng có chủ đích — từ xây nền tảng đến scale và dẫn đầu thị trường.</p>
+
+    <div class="rm">
+      <div class="rmp" id="p0">
+        <div class="rmh" onclick="tog(0)">
+          <div class="rmy">2025</div>
+          <div class="rmi"><div class="rmn">Foundation</div><span class="rmt">Xây nền tảng</span></div>
+          <span class="rma">▶</span>
+        </div>
+        <div class="rmb">
+          <ul class="rmul">
+            <li>Xây bộ máy chủ chốt & văn hoá tổ chức</li>
+            <li>Ra mắt 2 sản phẩm đầu tiên</li>
+            <li>Tiếp cận 20 trường đối tác đầu tiên</li>
+            <li>Hoàn thiện phương pháp giảng dạy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rmp on" id="p1">
+        <div class="rmh" onclick="tog(1)">
+          <div class="rmy">2026</div>
+          <div class="rmi"><div class="rmn">Scale — Hiện tại</div><span class="rmt">Đang triển khai</span></div>
+          <span class="rma">▶</span>
+        </div>
+        <div class="rmb">
+          <ul class="rmul">
+            <li>Scale Pea-Ego & Pea Special toàn quốc</li>
+            <li>Ra mắt Pea Mental Health</li>
+            <li>Xây dựng B2C community platform</li>
+            <li>Triển khai hệ thống đo lường outcomes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rmp" id="p2">
+        <div class="rmh" onclick="tog(2)">
+          <div class="rmy">2027</div>
+          <div class="rmi"><div class="rmn">Dominance</div><span class="rmt">Dẫn đầu thị trường</span></div>
+          <span class="rma">▶</span>
+        </div>
+        <div class="rmb">
+          <ul class="rmul">
+            <li>3 sản phẩm chủ lực hoạt động đầy đủ</li>
+            <li>AI-powered personalization learning</li>
+            <li>Mở rộng ngoài TP.HCM</li>
+            <li>Chuẩn bị hành trình quốc tế hoá</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS -->
+    <div class="charts">
+
+      <!-- Chart 1: Growth -->
+      <div class="cc">
+        <div class="ch"><div class="ct">Tăng trưởng học viên & đối tác</div><span class="cbg">↗ +340%</span></div>
+        <div class="csub">Dự báo 2024–2027 · học viên (×10 người)</div>
+        <canvas class="chart" id="cg" height="0"></canvas>
+        <div class="cleg">
+          <div class="cli"><div class="cld" style="background:#2ecfc0"></div>Học viên</div>
+          <div class="cli"><div class="cld" style="background:#06d6d0;opacity:.55"></div>Trường đối tác</div>
+        </div>
+        <div class="ci"><b>2026 là điểm bùng phát</b> — Pea-Ego & Pea Special scale đồng thời tạo hiệu ứng network mà đối thủ không thể theo kịp.</div>
+      </div>
+
+      <!-- Chart 2: Radar -->
+      <div class="cc">
+        <div class="ch"><div class="ct">Sức mạnh giá trị lõi LIKE</div><span class="cbg">vs Thị trường</span></div>
+        <div class="csub">PEA-LIKE so với trung tâm giáo dục truyền thống</div>
+        <canvas class="chart" id="cr" height="0"></canvas>
+        <div class="cleg">
+          <div class="cli"><div class="cld" style="background:#2ecfc0"></div>PEA-LIKE</div>
+          <div class="cli"><div class="cld" style="background:rgba(148,214,208,.4)"></div>Thị trường TB</div>
+        </div>
+        <div class="ci"><b>Kindness & Depth</b> là hai trục vượt trội nhất — không thể đào tạo nhanh, tạo competitive moat thực sự.</div>
+      </div>
+
+      <!-- Chart 3: Impact bars -->
+      <div class="cc">
+        <div class="ch"><div class="ct">Kết quả đo lường cảm xúc học sinh</div><span class="cbg">Thí điểm 2025</span></div>
+        <div class="csub">% học sinh cải thiện sau 3 tháng chương trình</div>
+        <div class="bnr">
+          <div class="bn"><div class="bnv">87%</div><div class="bnl">Tự tin hơn</div></div>
+          <div class="bn"><div class="bnv">91%</div><div class="bnl">EQ tốt hơn</div></div>
+          <div class="bn"><div class="bnv">94%</div><div class="bnl">PH hài lòng</div></div>
+        </div>
+        <canvas class="chart" id="cb" height="0"></canvas>
+        <div class="ci"><b>94% phụ huynh sẵn sàng giới thiệu</b> — đây là growth engine thực sự, không cần ngân sách marketing.</div>
+      </div>
+
+      <!-- Chart 4: Trend -->
+      <div class="cc">
+        <div class="ch"><div class="ct">Xu hướng sức khỏe tinh thần học đường</div><span class="cbg">VN 2019–2027</span></div>
+        <div class="csub">Nhu cầu giải pháp tăng nhanh hơn cả tốc độ stress</div>
+        <canvas class="chart" id="ct" height="0"></canvas>
+        <div class="cleg">
+          <div class="cli"><div class="cld" style="background:#ef4444"></div>Stress học đường</div>
+          <div class="cli"><div class="cld" style="background:#2ecfc0"></div>Nhu cầu giải pháp</div>
+        </div>
+        <div class="ci"><b>Thị trường đang tạo ra cơ hội lớn</b> — PEA-LIKE là một trong số ít đơn vị có đủ chiều sâu chuyên môn để đáp ứng.</div>
+      </div>
+
+    </div><!-- /charts -->
+  </section>
+
+  <div class="div"></div>
+
+  <!-- CORE VALUES -->
+  <section class="sec rv">
+    <div class="slabel">Core Values — LIKE Framework</div>
+    <h2 class="stitle">Giá trị <span class="a">lõi</span></h2>
+    <p class="sbody">DNA của tổ chức — chi phối mọi quyết định từ thiết kế sản phẩm đến từng tương tác với học sinh.</p>
+    <div class="vgrid">
+      <div class="vc"><div class="vl vL">L</div><div class="vcb"><div class="vt">Love — Yêu thương</div><span class="ve">Love yourself · Love others · Love the world</span><p class="vd">Nền tảng gốc rễ: mỗi đứa trẻ dám học, dám sai, dám lớn vì được bao bọc bởi tình yêu thương thực sự.</p></div></div>
+      <div class="vc"><div class="vl vI">I</div><div class="vcb"><div class="vt">Innovation — Sáng tạo</div><span class="ve">Driving Education Through Innovation</span><p class="vd">EdTech platform — thiết kế lại trải nghiệm học từ gốc. Không phải trung tâm dạy thêm.</p></div></div>
+      <div class="vc"><div class="vl vK">K</div><div class="vcb"><div class="vt">Kindness — Tử tế</div><span class="ve">Kindness Builds Happier Schools</span><p class="vd">Moat mềm không thể sao chép: văn hoá tử tế lan toả ra từng sản phẩm và trải nghiệm.</p></div></div>
+      <div class="vc"><div class="vl vE">E</div><div class="vcb"><div class="vt">Empowerment — Khai phóng</div><span class="ve">Connecting Value · Future Empowerment</span><p class="vd">Học sinh TỰ TIN định hình tương lai của chính mình — đây là kết quả duy nhất đáng tự hào.</p></div></div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- PRODUCTS -->
+  <section class="sec rv">
+    <div class="slabel">Ecosystem Architecture</div>
+    <h2 class="stitle">Hệ sinh thái <span class="a">6 sản phẩm</span></h2>
+    <p class="sbody">Ba lớp chiến lược — từ vận hành học đường đến marketplace giáo dục.</p>
+    <div class="plist">
+      <div class="lh">Layer 1 — Core Operations</div>
+      <div class="pi"><div class="pio pi1">🌱</div><div class="pin"><div class="pn">Pea-Ego</div><div class="pd">Vận hành & khai phá tiềm năng trẻ</div></div><span class="pb pc">Flagship</span></div>
+      <div class="pi"><div class="pio pi2">🌿</div><div class="pin"><div class="pn">Pea Special</div><div class="pd">Giáo dục hoà nhập · Blue Ocean</div></div><span class="pb pc">Blue Ocean</span></div>
+      <div class="lh">Layer 2 — High Value</div>
+      <div class="pi"><div class="pio pi3">🧠</div><div class="pin"><div class="pn">Pea Mental Health</div><div class="pd">Sức khoẻ tinh thần học đường</div></div><span class="pb ph">Premium</span></div>
+      <div class="pi"><div class="pio pi4">🎯</div><div class="pin"><div class="pn">Pea Mentor</div><div class="pd">Khai vấn chiến lược tổ chức</div></div><span class="pb ph">Premium</span></div>
+      <div class="lh">Layer 3 — Ecosystem</div>
+      <div class="pi"><div class="pio pi5">📚</div><div class="pin"><div class="pn">Pea Library</div><div class="pd">Học liệu · IP · Thư viện trường</div></div><span class="pb pe">Content</span></div>
+      <div class="pi"><div class="pio pi6">🏪</div><div class="pin"><div class="pn">Pea Store X</div><div class="pd">Marketplace giáo dục An Vui</div></div><span class="pb pe">Platform</span></div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- CEO PLAYBOOK -->
+  <section class="sec rv">
+    <div class="slabel">CEO Strategic Playbook</div>
+    <h2 class="stitle">7 Ưu tiên <span class="a">hành động</span></h2>
+    <p class="sbody">Lộ trình thực thi 2026–2027 — phân loại theo mức độ khẩn cấp và impact.</p>
+    <div class="alist">
+      <div class="ai"><div class="ab an">P1<br>NOW</div><div class="ac"><div class="aen">Split B2B vs B2C Go-to-Market</div><div class="avn">Tách biệt kênh bán hàng ngay lập tức</div><div class="ad">B2B (trường học): sales cycle dài, ROI deck, demo. B2C (phụ huynh): social proof, pricing rõ, CTA mạnh.</div></div></div>
+      <div class="ai"><div class="ab an">P1<br>NOW</div><div class="ac"><div class="aen">Choose 1 Flagship Product</div><div class="avn">Chọn 1 sản phẩm đầu tàu — dồn toàn lực</div><div class="ad">Pea-Ego hoặc Pea Special: blue ocean + moat không thể sao chép. Dominate 1 trước, expand sau.</div></div></div>
+      <div class="ai"><div class="ab aq">P2<br>Q2</div><div class="ac"><div class="aen">Build Outcomes Measurement</div><div class="avn">Xây hệ thống đo lường kết quả thực</div><div class="ad">Leading metrics: % trẻ cải thiện EQ, NPS giáo viên, retention trường. Data này là moat và sales tool mạnh nhất.</div></div></div>
+      <div class="ai"><div class="ab aq">P2<br>Q2</div><div class="ac"><div class="aen">Activate Pea Special</div><div class="avn">Kích hoạt Pea Special như vũ khí chiến lược</div><div class="ad">Thị trường underserved, ngân sách nhà nước + quỹ quốc tế. First mover advantage.</div></div></div>
+      <div class="ai"><div class="ab ah">P3<br>H2</div><div class="ac"><div class="aen">Package Pea Mentor</div><div class="avn">Đóng gói thành methodology có thể scale</div><div class="ad">Cần training kit và certification để scale mà không mất chất lượng.</div></div></div>
+      <div class="ai"><div class="ab ah">P3<br>H2</div><div class="ac"><div class="aen">Build Community Flywheel</div><div class="avn">Xây cộng đồng An Vui</div><div class="ad">Phụ huynh tin vào triết lý An Vui = brand ambassador miễn phí.</div></div></div>
+      <div class="ai"><div class="ab a7">P4<br>2027</div><div class="ac"><div class="aen">Prepare AI Data Strategy</div><div class="avn">Chuẩn bị data asset cho AI personalization</div><div class="ad">Moat dài hạn: AI adaptive learning từ data hành trình phát triển của trẻ.</div></div></div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- RISKS -->
+  <section class="sec rv">
+    <div class="slabel">Risk Management</div>
+    <h2 class="stitle">3 Rủi ro <span class="a">cần quản trị</span></h2>
+    <div class="rlist">
+      <div class="ri rh"><span class="rsev sh">HIGH</span><div class="ren">Founder Dependency Risk</div><div class="rvn">Rủi ro phụ thuộc người sáng lập</div><div class="rd">35+ năm KN của ThS. Trần Phương Dung là tài sản nhưng cũng là single point of failure. Cần knowledge transfer có hệ thống ngay.</div></div>
+      <div class="ri rh"><span class="rsev sh">HIGH</span><div class="ren">Over-Diversification Risk</div><div class="rvn">Rủi ro dàn trải nguồn lực</div><div class="rd">6 sản phẩm với team nhỏ = 6 thứ ở mức 50%. Brutal prioritization: chọn 1–2, freeze phần còn lại.</div></div>
+      <div class="ri rm2"><span class="rsev sm">MEDIUM</span><div class="ren">Positioning Ambiguity Risk</div><div class="rvn">Rủi ro mờ định vị thương hiệu</div><div class="rd">Định vị "Công Nghệ Giáo Dục" nhưng chưa thể hiện technology layer rõ ràng. Cần làm rõ tech stack và product roadmap.</div></div>
+    </div>
+  </section>
+
+  <div class="div"></div>
+
+  <!-- CALLOUT -->
+  <div class="callout rv">
+    <div class="cq">"Giáo dục Bình An – Gieo Mầm Hạnh Phúc"</div>
+    <div class="cs">ThS. Trần Phương Dung — Người Sáng lập & Giám đốc Điều hành</div>
+    <div class="ctag">Khoẻ mạnh · Hoà nhập · Khai sáng</div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="sec rv">
+    <div class="slabel">Liên hệ</div>
+    <h2 class="stitle">Kết nối <span class="a">với chúng tôi</span></h2>
+    <div class="ccard">
+      <div class="cname">Công ty TNHH Viện Công Nghệ Giáo Dục PEA-LIKE</div>
+      <div class="crow"><div class="cico">📍</div><div class="cin"><div class="clbl">Địa chỉ</div><div class="cval">D03.04, Lô M7, Phú Mỹ Hưng Midtown, P. Tân Mỹ, TP.HCM</div></div></div>
+      <div class="crow"><div class="cico">📞</div><div class="cin"><div class="clbl">Điện thoại</div><div class="cval">090.478.817 – 0906.932.768</div></div></div>
+      <div class="crow"><div class="cico">✉️</div><div class="cin"><div class="clbl">Email</div><div class="cval">pealike.info@gmail.com</div></div></div>
+      <div class="crow"><div class="cico">🌐</div><div class="cin"><div class="clbl">Website</div><div class="cval">pea-like.edu.vn</div></div></div>
+      <div class="crow"><div class="cico">🏢</div><div class="cin"><div class="clbl">Mã số thuế</div><div class="cval">0319202762</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="flogo">PEA-LIKE</div>
+    <div class="fsub">Giáo dục An Vui · Education Technology</div>
+    <div class="fcopy">© 2026 Công ty TNHH Viện Công Nghệ Giáo Dục PEA-LIKE</div>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/* ═══════════════════════════════════════════════════════
+   BG CANVAS — floating orbs + particles
+════════════════════════════════════════════════════════ */
+(function(){
+  const cv = document.getElementById('bgc');
+  const cx = cv.getContext('2d');
+  let W, H;
+  const orbs=[], parts=[];
+
+  function resize(){
+    W = cv.width  = window.innerWidth;
+    H = cv.height = window.innerHeight;
+  }
+
+  class Orb{
+    reset(){
+      this.x=Math.random()*W; this.y=Math.random()*H;
+      this.r=70+Math.random()*110;
+      this.vx=(Math.random()-.5)*.15; this.vy=(Math.random()-.5)*.15;
+      this.a=.03+Math.random()*.055;
+      this.hue=162+Math.random()*28;
+    }
+    constructor(){this.reset()}
+    step(){
+      this.x+=this.vx; this.y+=this.vy;
+      if(this.x<-180||this.x>W+180||this.y<-180||this.y>H+180) this.reset();
+    }
+    draw(){
+      const g=cx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r);
+      g.addColorStop(0,`hsla(${this.hue},78%,52%,${this.a})`);
+      g.addColorStop(1,'transparent');
+      cx.fillStyle=g; cx.beginPath();
+      cx.arc(this.x,this.y,this.r,0,Math.PI*2); cx.fill();
+    }
+  }
+  class Pt{
+    reset(){
+      this.x=Math.random()*W; this.y=H+10;
+      this.s=.4+Math.random()*1.1; this.sp=.18+Math.random()*.45;
+      this.a=0; this.ma=.18+Math.random()*.35;
+      this.life=0; this.ml=100+Math.random()*200;
+    }
+    constructor(){this.reset();this.life=Math.random()*this.ml}
+    step(){
+      this.y-=this.sp; this.life++;
+      const t=this.life/this.ml;
+      this.a=t<.2?t/.2*this.ma:t>.8?(1-t)/.2*this.ma:this.ma;
+      if(this.life>this.ml) this.reset();
+    }
+    draw(){
+      cx.fillStyle=`rgba(46,207,192,${this.a})`;
+      cx.beginPath(); cx.arc(this.x,this.y,this.s,0,Math.PI*2); cx.fill();
+    }
+  }
+
+  resize();
+  for(let i=0;i<5;i++) orbs.push(new Orb());
+  for(let i=0;i<38;i++) parts.push(new Pt());
+  window.addEventListener('resize',resize);
+
+  (function tick(){
+    cx.clearRect(0,0,W,H);
+    orbs.forEach(o=>{o.step();o.draw()});
+    parts.forEach(p=>{p.step();p.draw()});
+    requestAnimationFrame(tick);
+  })();
+})();
+
+/* ═══════════════════════════════════════════════════════
+   ROADMAP TOGGLE
+════════════════════════════════════════════════════════ */
+function tog(idx){
+  const el=document.getElementById('p'+idx);
+  const was=el.classList.contains('on');
+  [0,1,2].forEach(i=>document.getElementById('p'+i).classList.remove('on'));
+  if(!was) el.classList.add('on');
+}
+
+/* ═══════════════════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════════════════════ */
+const rvIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}});
+},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.rv').forEach(el=>rvIO.observe(el));
+
+/* ═══════════════════════════════════════════════════════
+   CHART ENGINE
+   Key design:
+   - Each draw fn is PURE: takes (canvas_el, progress 0-1)
+   - setupCanvas called once per animation start, stores {w,h,d}
+     on the element as el._cd; redraws scale fresh each call
+   - No accumulated transforms
+   - roundRect polyfill for Safari/iOS
+════════════════════════════════════════════════════════ */
+
+/* roundRect polyfill for iOS Safari < 15.4 */
+if(!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
+    if(w<2*r)r=w/2;if(h<2*r)r=h/2;
+    this.beginPath();
+    this.moveTo(x+r,y);
+    this.arcTo(x+w,y,x+w,y+h,r);
+    this.arcTo(x+w,y+h,x,y+h,r);
+    this.arcTo(x,y+h,x,y,r);
+    this.arcTo(x,y,x+w,y,r);
+    this.closePath();
+  };
+}
+
+function getChartCtx(el, cssH){
+  /* Returns {cx, w, h} with fresh scale — safe to call every frame */
+  const d = window.devicePixelRatio||1;
+  const w = el.parentElement.clientWidth - 30; /* card padding */
+  const h = cssH;
+  if(el.width !== w*d || el.height !== h*d){
+    el.width  = w*d;
+    el.height = h*d;
+    el.style.width  = w+'px';
+    el.style.height = h+'px';
+  }
+  const cx = el.getContext('2d');
+  cx.setTransform(d,0,0,d,0,0); /* always reset — no accumulation */
+  cx.clearRect(0,0,w,h);
+  return {cx,w,h};
+}
+
+function eOut(t){return 1-Math.pow(1-t,3)}
+
+/* ── CHART 1: Growth area line ──────────────────────────────── */
+function drawGrowth(el,p){
+  const H_CSS=142;
+  const {cx,w,h}=getChartCtx(el,H_CSS);
+  const pad={l:30,r:10,t:8,b:28};
+  const cw=w-pad.l-pad.r, ch=h-pad.t-pad.b;
+
+  const learners=[12,18,25,32,42,58,80,105,135,175,225,285,340,390,440,490];
+  const schools =[3,5,8,12,18,26,36,48,62,80,100,124,148,170,192,215];
+  const maxV=510, n=learners.length;
+  const animN=Math.max(2,Math.floor(n*p));
+
+  function xyt(arr,i){
+    return{x:pad.l+cw*(i/(n-1)),y:pad.t+ch*(1-arr[i]/maxV)};
+  }
+
+  /* grid */
+  cx.strokeStyle='rgba(46,207,192,.07)'; cx.lineWidth=.8;
+  for(let i=0;i<=4;i++){
+    const gy=pad.t+ch*(i/4);
+    cx.beginPath();cx.moveTo(pad.l,gy);cx.lineTo(pad.l+cw,gy);cx.stroke();
+  }
+  /* y labels */
+  cx.fillStyle='rgba(148,214,208,.35)';cx.font='8px DM Sans,sans-serif';cx.textAlign='right';
+  for(let i=0;i<=4;i++) cx.fillText(Math.round(maxV*(1-i/4)),pad.l-4,pad.t+ch*(i/4)+3);
+  /* year labels */
+  const yrs=['2024','2025','2026','2027'];
+  cx.fillStyle='rgba(148,214,208,.25)';cx.font='8px DM Sans,sans-serif';cx.textAlign='center';
+  yrs.forEach((y,i)=>cx.fillText(y,pad.l+cw*(i/3+1/6),pad.t+ch+18));
+  /* phase bands */
+  const pC=['rgba(20,163,150,.04)','rgba(46,207,192,.07)','rgba(6,214,208,.04)','rgba(20,163,150,.03)'];
+  for(let i=0;i<4;i++){
+    cx.fillStyle=pC[i];
+    cx.fillRect(pad.l+cw*(i/4),pad.t,cw/4,ch);
+  }
+
+  /* schools area */
+  cx.beginPath();
+  let s0=xyt(schools,0);
+  cx.moveTo(s0.x,pad.t+ch);cx.lineTo(s0.x,s0.y);
+  for(let i=1;i<animN;i++){
+    const a=xyt(schools,i-1),b=xyt(schools,i),mx=(a.x+b.x)/2;
+    cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y);
+  }
+  cx.lineTo(xyt(schools,animN-1).x,pad.t+ch);cx.closePath();
+  const sg=cx.createLinearGradient(0,pad.t,0,pad.t+ch);
+  sg.addColorStop(0,'rgba(46,207,192,.2)');sg.addColorStop(1,'rgba(46,207,192,.01)');
+  cx.fillStyle=sg;cx.fill();
+
+  /* learners area */
+  cx.beginPath();
+  let l0=xyt(learners,0);
+  cx.moveTo(l0.x,pad.t+ch);cx.lineTo(l0.x,l0.y);
+  for(let i=1;i<animN;i++){
+    const a=xyt(learners,i-1),b=xyt(learners,i),mx=(a.x+b.x)/2;
+    cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y);
+  }
+  cx.lineTo(xyt(learners,animN-1).x,pad.t+ch);cx.closePath();
+  const lg=cx.createLinearGradient(0,pad.t,0,pad.t+ch);
+  lg.addColorStop(0,'rgba(46,207,192,.42)');lg.addColorStop(1,'rgba(46,207,192,.02)');
+  cx.fillStyle=lg;cx.fill();
+
+  /* learners line */
+  cx.beginPath();cx.strokeStyle='#2ecfc0';cx.lineWidth=2.2;cx.lineJoin='round';
+  let lp=xyt(learners,0);cx.moveTo(lp.x,lp.y);
+  for(let i=1;i<animN;i++){
+    const a=xyt(learners,i-1),b=xyt(learners,i),mx=(a.x+b.x)/2;
+    cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y);
+  }
+  cx.stroke();
+
+  /* schools dashed line */
+  cx.beginPath();cx.strokeStyle='rgba(6,214,208,.55)';cx.lineWidth=1.4;cx.setLineDash([3,3]);
+  let sp=xyt(schools,0);cx.moveTo(sp.x,sp.y);
+  for(let i=1;i<animN;i++){
+    const a=xyt(schools,i-1),b=xyt(schools,i),mx=(a.x+b.x)/2;
+    cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y);
+  }
+  cx.stroke();cx.setLineDash([]);
+
+  /* glow dot */
+  const ep=xyt(learners,animN-1);
+  cx.beginPath();cx.arc(ep.x,ep.y,4.5,0,Math.PI*2);
+  cx.fillStyle='#2ecfc0';cx.shadowBlur=10;cx.shadowColor='#2ecfc0';cx.fill();cx.shadowBlur=0;
+}
+
+/* ── CHART 2: Radar ─────────────────────────────────────────── */
+function drawRadar(el,p){
+  const H_CSS=200;
+  const {cx,w,h}=getChartCtx(el,H_CSS);
+  const ox=w/2, oy=h/2-4;
+  const R=Math.min(w*.42,h*.38);
+  const axes=['Love','Innovation','Kindness','Empowerment','Impact','Depth'];
+  const axesVN=['Yêu thương','Sáng tạo','Tử tế','Khai phóng','Tác động','Chiều sâu'];
+  const N=axes.length;
+  const pea=[.92,.85,.95,.90,.82,.96];
+  const mkt=[.45,.52,.38,.40,.50,.42];
+
+  function pt(i,v){
+    const a=(i/N)*Math.PI*2-Math.PI/2;
+    return{x:ox+Math.cos(a)*R*v, y:oy+Math.sin(a)*R*v};
+  }
+
+  /* grid rings */
+  for(let r=1;r<=4;r++){
+    cx.beginPath();
+    for(let i=0;i<N;i++){const q=pt(i,r/4);i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}
+    cx.closePath();
+    cx.strokeStyle=r===4?'rgba(46,207,192,.22)':'rgba(46,207,192,.07)';
+    cx.lineWidth=r===4?1.2:.7;cx.stroke();
+  }
+  /* spokes */
+  cx.strokeStyle='rgba(46,207,192,.1)';cx.lineWidth=.7;
+  for(let i=0;i<N;i++){const q=pt(i,1);cx.beginPath();cx.moveTo(ox,oy);cx.lineTo(q.x,q.y);cx.stroke()}
+
+  /* market polygon */
+  cx.beginPath();
+  for(let i=0;i<N;i++){const q=pt(i,mkt[i]);i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}
+  cx.closePath();
+  cx.fillStyle='rgba(148,214,208,.09)';cx.strokeStyle='rgba(148,214,208,.28)';cx.lineWidth=1;cx.fill();cx.stroke();
+
+  /* pealike animated */
+  const av=pea.map(v=>v*p);
+  cx.beginPath();
+  for(let i=0;i<N;i++){const q=pt(i,av[i]);i?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}
+  cx.closePath();
+  const rg=cx.createRadialGradient(ox,oy,0,ox,oy,R);
+  rg.addColorStop(0,'rgba(46,207,192,.32)');rg.addColorStop(1,'rgba(46,207,192,.07)');
+  cx.fillStyle=rg;cx.strokeStyle='#2ecfc0';cx.lineWidth=1.8;cx.fill();cx.stroke();
+
+  /* dots + labels */
+  for(let i=0;i<N;i++){
+    const pd=pt(i,av[i]);
+    cx.beginPath();cx.arc(pd.x,pd.y,2.8,0,Math.PI*2);
+    cx.fillStyle='#2ecfc0';cx.shadowBlur=7;cx.shadowColor='#2ecfc0';cx.fill();cx.shadowBlur=0;
+    /* label positioning */
+    const lp=pt(i,1.28);
+    const align=lp.x<ox-6?'right':lp.x>ox+6?'left':'center';
+    cx.textAlign=align;
+    cx.fillStyle='rgba(148,214,208,.75)';cx.font='bold 9px DM Sans,sans-serif';
+    cx.fillText(axes[i],lp.x,lp.y-3);
+    cx.fillStyle='rgba(74,153,144,.6)';cx.font='8px DM Sans,sans-serif';
+    cx.fillText(axesVN[i],lp.x,lp.y+7);
+  }
+}
+
+/* ── CHART 3: Bar chart ─────────────────────────────────────── */
+function drawBars(el,p){
+  const H_CSS=116;
+  const {cx,w,h}=getChartCtx(el,H_CSS);
+  const pad={l:10,r:10,t:18,b:24};
+  const cw=w-pad.l-pad.r, ch=h-pad.t-pad.b;
+
+  const bars=[
+    {lbl:'Tự tin', v:.87,c:'#2ecfc0'},
+    {lbl:'EQ',     v:.91,c:'#06d6d0'},
+    {lbl:'Sáng tạo',v:.79,c:'#0e7a6e'},
+    {lbl:'Giao tiếp',v:.84,c:'#2ecfc0'},
+    {lbl:'Phụ huynh',v:.94,c:'#06d6d0'},
+    {lbl:'Giáo viên',v:.88,c:'#14a396'},
+  ];
+  const N=bars.length;
+  const gap=5;
+  const bw=(cw-gap*(N-1))/N;
+
+  bars.forEach((b,i)=>{
+    const x=pad.l+i*(bw+gap);
+    const bh=ch*b.v*p;
+    const y=pad.t+ch-bh;
+
+    /* bg track */
+    cx.fillStyle='rgba(46,207,192,.06)';
+    cx.roundRect(x,pad.t,bw,ch,3);cx.fill();
+
+    /* fill */
+    if(bh>2){
+      const g=cx.createLinearGradient(0,y,0,pad.t+ch);
+      g.addColorStop(0,b.c);g.addColorStop(1,b.c+'28');
+      cx.fillStyle=g;cx.roundRect(x,y,bw,bh,3);cx.fill();
+      /* top glow cap */
+      cx.fillStyle=b.c;cx.shadowBlur=8;cx.shadowColor=b.c;
+      cx.fillRect(x,y,bw,2.5);cx.shadowBlur=0;
+    }
+
+    /* % label above bar */
+    if(p>.45 && bh>10){
+      cx.fillStyle='#2ecfc0';
+      cx.font=`bold ${bw>28?9:7.5}px DM Sans,sans-serif`;
+      cx.textAlign='center';
+      cx.fillText(Math.round(b.v*100)+'%',x+bw/2,y-3);
+    }
+
+    /* x label */
+    cx.fillStyle='rgba(148,214,208,.45)';
+    cx.font=`${bw>28?8:7}px DM Sans,sans-serif`;
+    cx.textAlign='center';
+    cx.fillText(b.lbl,x+bw/2,pad.t+ch+14);
+  });
+}
+
+/* ── CHART 4: Trend dual lines ──────────────────────────────── */
+function drawTrend(el,p){
+  const H_CSS=130;
+  const {cx,w,h}=getChartCtx(el,H_CSS);
+  const pad={l:30,r:10,t:14,b:28};
+  const cw=w-pad.l-pad.r, ch=h-pad.t-pad.b;
+
+  const yrs=['2019','2020','2021','2022','2023','2024','2025','2026','2027'];
+  const stress=[38,42,58,65,72,76,78,79,80];
+  const demand=[15,18,28,38,52,64,75,85,94];
+  const N=yrs.length;
+  const animN=Math.max(2,Math.floor(N*p));
+
+  function gp(arr,i){return{x:pad.l+cw*(i/(N-1)),y:pad.t+ch*(1-arr[i]/100)}}
+
+  /* grid */
+  cx.strokeStyle='rgba(46,207,192,.06)';cx.lineWidth=.7;
+  for(let i=0;i<=4;i++){const gy=pad.t+ch*(i/4);cx.beginPath();cx.moveTo(pad.l,gy);cx.lineTo(pad.l+cw,gy);cx.stroke()}
+  /* y labels */
+  cx.fillStyle='rgba(148,214,208,.32)';cx.font='8px DM Sans,sans-serif';cx.textAlign='right';
+  for(let i=0;i<=4;i++) cx.fillText((100-i*25)+'%',pad.l-4,pad.t+ch*(i/4)+3);
+  /* x labels */
+  cx.fillStyle='rgba(148,214,208,.28)';cx.font='7.5px DM Sans,sans-serif';cx.textAlign='center';
+  yrs.forEach((y,i)=>{if(i%2===0||i===N-1) cx.fillText(y,pad.l+cw*(i/(N-1)),pad.t+ch+18)});
+  /* covid band */
+  const x1=pad.l+cw*(1/(N-1)), x2=pad.l+cw*(2/(N-1));
+  cx.fillStyle='rgba(239,68,68,.05)';cx.fillRect(x1,pad.t,x2-x1,ch);
+  cx.fillStyle='rgba(239,68,68,.2)';cx.font='7px DM Sans,sans-serif';cx.textAlign='center';
+  cx.fillText('Covid',(x1+x2)/2,pad.t+ch-5);
+
+  /* stress area */
+  cx.beginPath();
+  let s0=gp(stress,0);cx.moveTo(s0.x,pad.t+ch);cx.lineTo(s0.x,s0.y);
+  for(let i=1;i<animN;i++){const a=gp(stress,i-1),b=gp(stress,i),mx=(a.x+b.x)/2;cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y)}
+  cx.lineTo(gp(stress,animN-1).x,pad.t+ch);cx.closePath();
+  const rsg=cx.createLinearGradient(0,pad.t,0,pad.t+ch);
+  rsg.addColorStop(0,'rgba(239,68,68,.18)');rsg.addColorStop(1,'rgba(239,68,68,.01)');
+  cx.fillStyle=rsg;cx.fill();
+  /* stress line */
+  cx.beginPath();cx.strokeStyle='#ef4444';cx.lineWidth=1.6;cx.setLineDash([3,3]);
+  cx.moveTo(gp(stress,0).x,gp(stress,0).y);
+  for(let i=1;i<animN;i++){const a=gp(stress,i-1),b=gp(stress,i),mx=(a.x+b.x)/2;cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y)}
+  cx.stroke();cx.setLineDash([]);
+
+  /* demand area */
+  cx.beginPath();
+  let d0=gp(demand,0);cx.moveTo(d0.x,pad.t+ch);cx.lineTo(d0.x,d0.y);
+  for(let i=1;i<animN;i++){const a=gp(demand,i-1),b=gp(demand,i),mx=(a.x+b.x)/2;cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y)}
+  cx.lineTo(gp(demand,animN-1).x,pad.t+ch);cx.closePath();
+  const dg=cx.createLinearGradient(0,pad.t,0,pad.t+ch);
+  dg.addColorStop(0,'rgba(46,207,192,.38)');dg.addColorStop(1,'rgba(46,207,192,.02)');
+  cx.fillStyle=dg;cx.fill();
+  /* demand line */
+  cx.beginPath();cx.strokeStyle='#2ecfc0';cx.lineWidth=2.2;
+  cx.moveTo(gp(demand,0).x,gp(demand,0).y);
+  for(let i=1;i<animN;i++){const a=gp(demand,i-1),b=gp(demand,i),mx=(a.x+b.x)/2;cx.bezierCurveTo(mx,a.y,mx,b.y,b.x,b.y)}
+  cx.stroke();
+
+  /* NOW marker */
+  const nx=pad.l+cw*(5/(N-1));
+  cx.strokeStyle='rgba(46,207,192,.28)';cx.lineWidth=.9;cx.setLineDash([2,3]);
+  cx.beginPath();cx.moveTo(nx,pad.t);cx.lineTo(nx,pad.t+ch);cx.stroke();cx.setLineDash([]);
+  if(p>.55){
+    cx.fillStyle='rgba(46,207,192,.75)';cx.font='bold 7.5px DM Sans,sans-serif';cx.textAlign='center';
+    cx.fillText('NOW',nx,pad.t+10);
+  }
+
+  /* end glow dot */
+  const ep=gp(demand,animN-1);
+  cx.beginPath();cx.arc(ep.x,ep.y,4,0,Math.PI*2);
+  cx.fillStyle='#2ecfc0';cx.shadowBlur=9;cx.shadowColor='#2ecfc0';cx.fill();cx.shadowBlur=0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   ANIMATION RUNNER — one entry per chart canvas
+════════════════════════════════════════════════════════ */
+const CHARTS=[
+  {id:'cg', fn:drawGrowth},
+  {id:'cr', fn:drawRadar},
+  {id:'cb', fn:drawBars},
+  {id:'ct', fn:drawTrend},
+];
+
+const DURATION=1500;
+CHARTS.forEach(c=>{
+  c.el=document.getElementById(c.id);
+  c.prog=0; c.running=false;
+});
+
+function startChart(c){
+  if(c.running) return;
+  c.running=true;
+  const t0=performance.now();
+  function frame(now){
+    const t=Math.min((now-t0)/DURATION,1);
+    c.prog=eOut(t);
+    c.fn(c.el,c.prog);
+    if(t<1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+const cIO=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const c=CHARTS.find(x=>x.el===e.target);
+    if(c) startChart(c);
+    cIO.unobserve(e.target);
+  });
+},{threshold:.25});
+CHARTS.forEach(c=>{if(c.el) cIO.observe(c.el)});
+
+/* redraw on resize */
+let rzt;
+window.addEventListener('resize',()=>{
+  clearTimeout(rzt);
+  rzt=setTimeout(()=>{
+    CHARTS.forEach(c=>{if(c.running) c.fn(c.el,c.prog)});
+  },150);
+});
+</script>
+</body>
+</html>
